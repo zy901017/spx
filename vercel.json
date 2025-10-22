@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/health",
+      "dest": "/api/health.js"
+    },
+    {
+      "src": "/api/market/spx",
+      "dest": "/api/market-spx.js"
+    },
+    {
+      "src": "/api/market/vix",
+      "dest": "/api/market-vix.js"
+    },
+    {
+      "src": "/api/market/all",
+      "dest": "/api/market-all.js"
+    },
+    {
+      "src": "/api/gex/major-levels",
+      "dest": "/api/gex-major-levels.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}
+
